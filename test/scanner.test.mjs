@@ -34,31 +34,15 @@ const steps = {
 
 const bars = (timeframe, side, count = 300) => trendBars(count, side === "long" ? 1 : -1, steps[timeframe]);
 
-function opportunityBars(timeframe, dailySide, includePath = true) {
-  const stepMs = steps[timeframe];
-  const opportunitySide = dailySide === "short" ? "long" : "short";
-  let close = 1_000;
-  return Array.from({ length: 300 }, (_, index) => {
-    let side;
-    let speed = 1;
-    if (index < 100) side = dailySide;
-    else if (!includePath || index < 200) { side = opportunitySide; speed = 2; }
-    else if (index < 230) side = dailySide;
-    else { side = opportunitySide; speed = 2; }
-    const direction = side === "long" ? 1 : -1;
-    close += direction * speed;
-    const ts = index * stepMs;
-    return {
-      t: new Date(ts).toISOString().slice(0, 10),
-      ts,
-      o: close - direction * 0.1,
-      h: close + 0.2,
-      l: close - 0.2,
-      c: close,
-      v: 1,
-      turnover: close,
-    };
+function weakeningOpportunityBars(timeframe, baselineSide, wickSizes = [5, 10, 15]) {
+  const opportunitySide = baselineSide === "short" ? "long" : "short";
+  const result = bars(timeframe, opportunitySide);
+  wickSizes.forEach((wick, index) => {
+    const bar = result.at(index - wickSizes.length);
+    bar.h = bar.c + wick;
+    bar.l = bar.c - wick;
   });
+  return result;
 }
 const symbol = { symbol: "TESTUSDT", name: "Test", category: "Tests", market: "linear" };
 
@@ -115,116 +99,115 @@ test("maps configured aliases to OKX USDT perpetual instrument ids", () => {
   assert.equal(okxInstrumentIdForSymbol("RAYDIUMUSDT"), "RAY-USDT-SWAP");
 });
 
-test("daily short selects the largest LRC25/LRC100 path opportunity", () => {
+test("daily and 4H short select the largest weakening opposite LRC25 opportunity", () => {
   const result = analyzeSymbol(
     symbol,
     bars("1D", "short"),
-    opportunityBars("15m", "short"),
-    opportunityBars("1H", "short"),
-    opportunityBars("4H", "short"),
-  );
-  assert.equal(result.dailySide, "short");
-  assert.equal(result.side, "short");
-  assert.deepEqual(result.matchedTimeframes, ["15m", "1H", "4H"]);
-  assert.equal(result.selectedTimeframe, "4H");
-  assert.ok(result.selectedLrc25Angle > 0);
-  assert.ok(result.selectedLrc100Angle > 0);
-  assert.equal(result.selectedLrc25VisitedDailySide, true);
-});
-
-test("daily short emits a 1H opportunity when LRC25 revisited positive during the current positive LRC100 run", () => {
-  const result = analyzeSymbol(
-    symbol,
-    bars("1D", "short"),
-    bars("15m", "short"),
-    opportunityBars("1H", "short"),
+    weakeningOpportunityBars("15m", "short"),
+    weakeningOpportunityBars("1H", "short"),
     bars("4H", "short"),
   );
-  const confirmation = result.confirmations.find((item) => item.timeframe === "1H");
-  assert.equal(confirmation.lrc25Side, "long");
-  assert.equal(confirmation.lrc100Side, "long");
-  assert.equal(confirmation.lrc25VisitedDailySide, true);
+  assert.equal(result.dailySide, "short");
+  assert.equal(result.h4Side, "short");
+  assert.equal(result.baselinePassed, true);
+  assert.equal(result.side, "short");
+  assert.deepEqual(result.matchedTimeframes, ["15m", "1H"]);
   assert.equal(result.selectedTimeframe, "1H");
+  assert.ok(result.selectedLrc25Angle > 0);
+  assert.ok(result.selectedLrc25Angle > 20);
+  assert.equal(result.selectedLrc25Weakening3, true);
+  assert.ok(Math.abs(result.selectedRecentLrc25Angles[0]) > Math.abs(result.selectedRecentLrc25Angles[1]));
+  assert.ok(Math.abs(result.selectedRecentLrc25Angles[1]) > Math.abs(result.selectedRecentLrc25Angles[2]));
+});
+
+test("15m can independently produce an opportunity", () => {
+  const result = analyzeSymbol(
+    symbol,
+    bars("1D", "short"),
+    weakeningOpportunityBars("15m", "short"),
+    bars("1H", "short"),
+    bars("4H", "short"),
+  );
+  const confirmation = result.confirmations.find((item) => item.timeframe === "15m");
+  assert.equal(confirmation.lrc25Side, "long");
+  assert.equal(confirmation.anglePassed, true);
+  assert.equal(confirmation.weakening3, true);
+  assert.equal(result.selectedTimeframe, "15m");
   assert.equal(result.side, "short");
 });
 
-test("applies the LRC25/LRC100 path rule symmetrically to long opportunities", () => {
+test("applies the LRC25 weakening rule symmetrically to long opportunities", () => {
   const result = analyzeSymbol(
     symbol,
     bars("1D", "long"),
     bars("15m", "long"),
-    opportunityBars("1H", "long"),
+    weakeningOpportunityBars("1H", "long"),
     bars("4H", "long"),
   );
   assert.equal(result.side, "long");
   assert.equal(result.selectedTimeframe, "1H");
   assert.ok(result.selectedLrc25Angle < 0);
-  assert.ok(result.selectedLrc100Angle < 0);
 });
 
-test("rejects a current LRC25/LRC100 alignment when LRC25 never visited the daily side during the LRC100 run", () => {
+test("rejects opportunities when daily and 4H LRC25 directions differ", () => {
   const result = analyzeSymbol(
     symbol,
     bars("1D", "short"),
-    bars("15m", "short"),
-    opportunityBars("1H", "short", false),
-    bars("4H", "short"),
-  );
-  const confirmation = result.confirmations.find((item) => item.timeframe === "1H");
-  assert.equal(confirmation.currentAlignmentPassed, true);
-  assert.equal(confirmation.lrc25VisitedDailySide, false);
-  assert.equal(confirmation.passed, false);
-  assert.equal(result.selectedTimeframe, null);
-});
-
-test("15m can independently produce an opportunity without 5m confirmation", () => {
-  const result = analyzeSymbol(
-    symbol,
-    bars("1D", "short"),
-    opportunityBars("15m", "short"),
-    bars("1H", "short"),
-    bars("4H", "short"),
-  );
-  assert.deepEqual(result.matchedTimeframes, ["15m"]);
-  assert.equal(result.selectedTimeframe, "15m");
-  assert.equal(result.side, "short");
-});
-
-test("does not select a symbol when LRC25 and LRC100 agree with daily", () => {
-  const result = analyzeSymbol(
-    symbol,
-    bars("1D", "long"),
-    bars("15m", "long"),
-    bars("1H", "long"),
+    weakeningOpportunityBars("15m", "short"),
+    weakeningOpportunityBars("1H", "short"),
     bars("4H", "long"),
   );
-  assert.equal(result.confirmationPassed, false);
-  assert.equal(result.side, "neutral");
+  assert.equal(result.baselinePassed, false);
   assert.equal(result.selectedTimeframe, null);
 });
 
-test("uses LRC direction without the old 20 degree threshold", () => {
-  const shallowLong = opportunityBars("4H", "short");
-  shallowLong.at(-10).h += 5_000;
-  shallowLong.at(-10).l -= 5_000;
+test("rejects a low timeframe LRC25 in the baseline direction", () => {
   const result = analyzeSymbol(
     symbol,
     bars("1D", "short"),
-    bars("15m", "short"),
+    weakeningOpportunityBars("15m", "long"),
     bars("1H", "short"),
-    shallowLong,
+    bars("4H", "short"),
   );
-  assert.ok(result.selectedLrc25Angle > 0 && result.selectedLrc25Angle <= 20);
-  assert.ok(result.selectedLrc100Angle > 0 && result.selectedLrc100Angle <= 20);
-  assert.equal(result.selectedTimeframe, "4H");
+  assert.equal(result.confirmationPassed, false);
+  assert.equal(result.selectedTimeframe, null);
 });
 
-test("requires 100 closed bars for each opportunity timeframe", () => {
+test("requires three consecutive weakening LRC25 values", () => {
+  const result = analyzeSymbol(
+    symbol,
+    bars("1D", "short"),
+    bars("15m", "long"),
+    bars("1H", "short"),
+    bars("4H", "short"),
+  );
+  const confirmation = result.confirmations.find((item) => item.timeframe === "15m");
+  assert.equal(confirmation.directionPassed, true);
+  assert.equal(confirmation.weakening3, false);
+  assert.equal(result.confirmationPassed, false);
+});
+
+test("requires the current opposite LRC25 angle to exceed 20 degrees", () => {
+  const shallowLong = weakeningOpportunityBars("15m", "short", [100, 150, 200]);
+  const result = analyzeSymbol(
+    symbol,
+    bars("1D", "short"),
+    shallowLong,
+    bars("1H", "short"),
+    bars("4H", "short"),
+  );
+  const confirmation = result.confirmations.find((item) => item.timeframe === "15m");
+  assert.ok(confirmation.lrc25Angle > 0 && confirmation.lrc25Angle <= 20);
+  assert.equal(confirmation.anglePassed, false);
+  assert.equal(result.selectedTimeframe, null);
+});
+
+test("requires 27 closed bars for each opportunity timeframe", () => {
   assert.throws(() => analyzeSymbol(
     symbol,
     bars("1D", "short"),
-    bars("15m", "long", 99),
+    bars("15m", "long", 26),
     bars("1H", "long"),
-    bars("4H", "long"),
-  ), /100 are required/);
+    bars("4H", "short"),
+  ), /27 are required/);
 });

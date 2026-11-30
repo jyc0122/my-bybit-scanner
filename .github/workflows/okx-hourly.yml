@@ -1,4 +1,4 @@
-name: OKX hourly LRC25 LRC100 path scan
+name: OKX hourly LRC25 weakening scan
 
 on:
   schedule:
@@ -101,10 +101,10 @@ jobs:
         run: |
           SHOULD_NOTIFY=$(node -e "const x=require('./state/latest.json'); console.log(x.notify ? 'true' : 'false')")
           if [ "$SHOULD_NOTIFY" != "true" ]; then
-            echo "No LRC25/LRC100 path opportunity to publish"
+            echo "No LRC25 weakening opportunity to publish"
             exit 0
           fi
-          TITLE="OKX LRC25 LRC100 路径机会"
+          TITLE="OKX LRC25 连续减弱机会"
           # Use the REST API instead of `gh issue list`, which performs a
           # GraphQL query and has occasionally failed even when the scan passed.
           ISSUE_NUMBER=$(gh api --paginate --slurp \
@@ -113,7 +113,7 @@ jobs:
               '.[][] | select((has("pull_request") | not) and .title == $title) | .number' \
             | head -n 1)
           if [ -z "$ISSUE_NUMBER" ]; then
-            BODY="由 OKX hourly LRC monitor 自动维护。每小时扫描15m、1H、4H；当前LRC25与LRC100同向且反向日线，并且本轮LRC100期间LRC25曾走过日线方向后，追加顺日线方向的机会提醒。"
+            BODY="由 OKX hourly LRC monitor 自动维护。日线与4H的LRC25同向时，扫描1H与15m；低周期LRC25方向相反、绝对角度大于20°且连续3根减弱时，追加顺日线与4H方向的机会提醒。"
             ISSUE_NUMBER=$(jq -n \
               --arg title "$TITLE" \
               --arg body "$BODY" \
@@ -125,7 +125,7 @@ jobs:
               "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER/comments" \
               --input -
 
-      - name: Notify Telegram of LRC25 LRC100 path opportunities
+      - name: Notify Telegram of LRC25 weakening opportunities
         if: steps.due.outputs.run == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
