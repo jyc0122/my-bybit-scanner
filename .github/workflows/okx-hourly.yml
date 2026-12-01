@@ -113,7 +113,7 @@ jobs:
               '.[][] | select((has("pull_request") | not) and .title == $title) | .number' \
             | head -n 1)
           if [ -z "$ISSUE_NUMBER" ]; then
-            BODY="由 OKX hourly LRC monitor 自动维护。日线与4H的LRC25同向时，扫描1H与15m；低周期LRC25方向相反、绝对角度大于20°且连续3根减弱时，追加顺日线与4H方向的机会提醒。"
+            BODY="由 OKX hourly LRC monitor 自动维护。日线与4H的LRC25同向时，扫描1H与15m；低周期LRC25方向相反、绝对角度大于20°且连续3根减弱时，追加顺日线与4H方向的机会提醒。15m机会还要求1H LRC25与交易方向一致。"
             ISSUE_NUMBER=$(jq -n \
               --arg title "$TITLE" \
               --arg body "$BODY" \

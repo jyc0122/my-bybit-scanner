@@ -397,10 +397,14 @@ export function analyzeSymbol(symbol, dailyBars, m15Bars, h1Bars, h4Bars) {
   const h4Lrc25Angle = lrcAngle(h4Bars, 25);
   const h4Side = lrcSide(h4Lrc25Angle);
   const baselinePassed = dailySide !== "neutral" && h4Side === dailySide;
-  const confirmations = [
-    evaluateLrcOpportunity(m15Bars, "15m", dailySide),
-    evaluateLrcOpportunity(h1Bars, "1H", dailySide),
-  ];
+  const h1Confirmation = evaluateLrcOpportunity(h1Bars, "1H", dailySide);
+  const m15Confirmation = evaluateLrcOpportunity(m15Bars, "15m", dailySide);
+  const h1ConfirmsM15 = h1Confirmation.lrc25Side === dailySide;
+  m15Confirmation.higherTimeframe = "1H";
+  m15Confirmation.higherTimeframeSide = h1Confirmation.lrc25Side;
+  m15Confirmation.higherTimeframePassed = h1ConfirmsM15;
+  m15Confirmation.passed = m15Confirmation.passed && h1ConfirmsM15;
+  const confirmations = [m15Confirmation, h1Confirmation];
   const matchedTimeframes = baselinePassed
     ? confirmations.filter((confirmation) => confirmation.passed)
     : [];

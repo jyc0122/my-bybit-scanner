@@ -111,7 +111,7 @@ test("daily and 4H short select the largest weakening opposite LRC25 opportunity
   assert.equal(result.h4Side, "short");
   assert.equal(result.baselinePassed, true);
   assert.equal(result.side, "short");
-  assert.deepEqual(result.matchedTimeframes, ["15m", "1H"]);
+  assert.deepEqual(result.matchedTimeframes, ["1H"]);
   assert.equal(result.selectedTimeframe, "1H");
   assert.ok(result.selectedLrc25Angle > 0);
   assert.ok(result.selectedLrc25Angle > 20);
@@ -132,8 +132,27 @@ test("15m can independently produce an opportunity", () => {
   assert.equal(confirmation.lrc25Side, "long");
   assert.equal(confirmation.anglePassed, true);
   assert.equal(confirmation.weakening3, true);
+  assert.equal(confirmation.higherTimeframeSide, "short");
+  assert.equal(confirmation.higherTimeframePassed, true);
   assert.equal(result.selectedTimeframe, "15m");
   assert.equal(result.side, "short");
+});
+
+test("rejects a 15m opportunity unless 1H LRC25 confirms the trade direction", () => {
+  const result = analyzeSymbol(
+    symbol,
+    bars("1D", "short"),
+    weakeningOpportunityBars("15m", "short"),
+    bars("1H", "long"),
+    bars("4H", "short"),
+  );
+  const confirmation = result.confirmations.find((item) => item.timeframe === "15m");
+  assert.equal(confirmation.directionPassed, true);
+  assert.equal(confirmation.weakening3, true);
+  assert.equal(confirmation.higherTimeframeSide, "long");
+  assert.equal(confirmation.higherTimeframePassed, false);
+  assert.equal(confirmation.passed, false);
+  assert.equal(result.selectedTimeframe, null);
 });
 
 test("applies the LRC25 weakening rule symmetrically to long opportunities", () => {
