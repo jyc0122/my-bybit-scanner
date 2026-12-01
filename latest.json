@@ -1,7 +1,7 @@
 {
   "date": "2026-12-01",
-  "time": "05:00:38",
-  "generatedAt": "2026-11-30T21:00:38.200Z",
+  "time": "12:49:14",
+  "generatedAt": "2026-12-01T04:49:14.958Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,45 +11,59 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 3,
+  "matches": 4,
   "opportunities": [
     {
-      "symbol": "AKEUSDT",
+      "symbol": "ATOMUSDT",
       "side": "short",
       "selectedTimeframe": "15m",
-      "selectedLrc25": 23.55438433797152,
+      "selectedLrc25": 32.130766027851784,
       "recentLrc25": [
-        28.365277940370525,
-        26.7330950452483,
-        23.55438433797152
+        35.96765920191631,
+        34.77757722673418,
+        32.130766027851784
       ],
       "matchedTimeframes": [
         "15m"
       ]
     },
     {
-      "symbol": "NVDAUSDT",
+      "symbol": "MINAUSDT",
       "side": "short",
       "selectedTimeframe": "15m",
-      "selectedLrc25": 22.817311700124048,
+      "selectedLrc25": 36.47090492553411,
       "recentLrc25": [
-        27.630037857104618,
-        24.071610522127784,
-        22.817311700124048
+        38.61583232065108,
+        38.05492049630417,
+        36.47090492553411
       ],
       "matchedTimeframes": [
         "15m"
       ]
     },
     {
-      "symbol": "TRUMPUSDT",
+      "symbol": "SUSDT",
       "side": "short",
       "selectedTimeframe": "15m",
-      "selectedLrc25": 34.297350416996984,
+      "selectedLrc25": 26.368833521184104,
       "recentLrc25": [
-        37.80178060226245,
-        36.51227281922397,
-        34.297350416996984
+        32.0760100982773,
+        31.94254023796929,
+        26.368833521184104
+      ],
+      "matchedTimeframes": [
+        "15m"
+      ]
+    },
+    {
+      "symbol": "WLFIUSDT",
+      "side": "short",
+      "selectedTimeframe": "15m",
+      "selectedLrc25": 36.0810093082861,
+      "recentLrc25": [
+        36.99928798562643,
+        36.821665127365314,
+        36.0810093082861
       ],
       "matchedTimeframes": [
         "15m"
