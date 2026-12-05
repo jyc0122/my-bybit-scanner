@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-05",
-  "time": "20:32:26",
-  "generatedAt": "2026-12-05T12:32:26.909Z",
+  "date": "2026-12-06",
+  "time": "00:04:55",
+  "generatedAt": "2026-12-05T16:04:55.921Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,23 +11,8 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 1,
-  "opportunities": [
-    {
-      "symbol": "ASTERUSDT",
-      "side": "short",
-      "selectedTimeframe": "15m",
-      "selectedLrc25": 39.01634241698192,
-      "recentLrc25": [
-        43.50721071064533,
-        41.89394770167841,
-        39.01634241698192
-      ],
-      "matchedTimeframes": [
-        "15m"
-      ]
-    }
-  ],
+  "matches": 0,
+  "opportunities": [],
   "errors": [],
-  "notify": true
+  "notify": false
 }
