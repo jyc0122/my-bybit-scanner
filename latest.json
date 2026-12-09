@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
-  "time": "10:23:40",
-  "generatedAt": "2026-12-09T02:23:40.821Z",
+  "time": "18:57:05",
+  "generatedAt": "2026-12-09T10:57:05.369Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,45 +11,73 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 3,
+  "matches": 5,
   "opportunities": [
     {
-      "symbol": "CLUSDT",
-      "side": "short",
+      "symbol": "GOOGLUSDT",
+      "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc25": 23.19216935136153,
+      "selectedLrc25": -40.908249758476856,
       "recentLrc25": [
-        27.1871122717437,
-        24.651180825009597,
-        23.19216935136153
+        -42.64188376036347,
+        -41.854034180186225,
+        -40.908249758476856
       ],
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "METAUSDT",
+      "symbol": "SNXXUSDT",
       "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc25": -33.172442148594854,
+      "selectedTimeframe": "1H",
+      "selectedLrc25": -32.14340947152955,
       "recentLrc25": [
-        -37.65338621372592,
-        -36.51720521181353,
-        -33.172442148594854
+        -36.639092687433724,
+        -34.31195922319886,
+        -32.14340947152955
+      ],
+      "matchedTimeframes": [
+        "1H"
+      ]
+    },
+    {
+      "symbol": "ZHIPUUSDT",
+      "side": "long",
+      "selectedTimeframe": "1H",
+      "selectedLrc25": -20.31251917703399,
+      "recentLrc25": [
+        -24.85735148723018,
+        -22.093297276283273,
+        -20.31251917703399
+      ],
+      "matchedTimeframes": [
+        "1H"
+      ]
+    },
+    {
+      "symbol": "JTOUSDT",
+      "side": "short",
+      "selectedTimeframe": "15m",
+      "selectedLrc25": 25.805401019451423,
+      "recentLrc25": [
+        32.77530414344151,
+        29.45969499019196,
+        25.805401019451423
       ],
       "matchedTimeframes": [
         "15m"
       ]
     },
     {
-      "symbol": "PLTRUSDT",
-      "side": "long",
+      "symbol": "ZROUSDT",
+      "side": "short",
       "selectedTimeframe": "15m",
-      "selectedLrc25": -33.90156049506772,
+      "selectedLrc25": 29.151210936326223,
       "recentLrc25": [
-        -34.11251770183067,
-        -33.97735048720966,
-        -33.90156049506772
+        31.268472467350147,
+        30.512010717051755,
+        29.151210936326223
       ],
       "matchedTimeframes": [
         "15m"
