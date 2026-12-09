@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
-  "time": "00:26:21",
-  "generatedAt": "2026-12-08T16:26:21.633Z",
+  "time": "08:42:15",
+  "generatedAt": "2026-12-09T00:42:15.809Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,160 +11,34 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 11,
+  "matches": 2,
   "opportunities": [
+    {
+      "symbol": "CLUSDT",
+      "side": "short",
+      "selectedTimeframe": "1H",
+      "selectedLrc25": 27.1871122717437,
+      "recentLrc25": [
+        28.75891006747669,
+        28.008017583595432,
+        27.1871122717437
+      ],
+      "matchedTimeframes": [
+        "1H"
+      ]
+    },
     {
       "symbol": "AVGOUSDT",
       "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 21.14232582552795,
+      "selectedTimeframe": "15m",
+      "selectedLrc25": 28.212168439039917,
       "recentLrc25": [
-        25.63987314609881,
-        22.088567611117057,
-        21.14232582552795
+        33.46139037619781,
+        30.787258564401697,
+        28.212168439039917
       ],
       "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "CRVUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 25.00865412156449,
-      "recentLrc25": [
-        32.1527301371068,
-        28.725518142963676,
-        25.00865412156449
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "MUUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 20.681846707701023,
-      "recentLrc25": [
-        31.76296303375229,
-        29.154841456035875,
-        20.681846707701023
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "NEARUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 30.624508834899427,
-      "recentLrc25": [
-        35.67827695819787,
-        32.82820313099161,
-        30.624508834899427
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "NVDAUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 22.750059965462643,
-      "recentLrc25": [
-        25.61230701959612,
-        23.00350062740887,
-        22.750059965462643
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "ORCLUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 28.65252056904827,
-      "recentLrc25": [
-        34.05216555669768,
-        30.39242698361973,
-        28.65252056904827
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "QQQUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 29.36762478367436,
-      "recentLrc25": [
-        33.460330287083025,
-        30.800513468918982,
-        29.36762478367436
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "SAMSUNGUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 21.231249131823038,
-      "recentLrc25": [
-        30.046047548896322,
-        27.350104888345818,
-        21.231249131823038
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "SOXLUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 24.772881424573683,
-      "recentLrc25": [
-        35.356137509270894,
-        31.482713444140934,
-        24.772881424573683
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "TQQQUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 28.648119322097216,
-      "recentLrc25": [
-        33.38572019608927,
-        30.393262645553033,
-        28.648119322097216
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "XAGUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 23.335230831102812,
-      "recentLrc25": [
-        28.83081631974868,
-        26.095424157388365,
-        23.335230831102812
-      ],
-      "matchedTimeframes": [
-        "1H"
+        "15m"
       ]
     }
   ],
