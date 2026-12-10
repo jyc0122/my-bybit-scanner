@@ -1,7 +1,7 @@
 {
   "date": "2026-12-11",
-  "time": "01:55:02",
-  "generatedAt": "2026-12-10T17:55:02.631Z",
+  "time": "07:53:58",
+  "generatedAt": "2026-12-10T23:53:58.592Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -14,14 +14,14 @@
   "matches": 1,
   "opportunities": [
     {
-      "symbol": "FARTCOINUSDT",
-      "side": "short",
+      "symbol": "CTUSDT",
+      "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc25": 21.361729395189297,
+      "selectedLrc25": -21.177861165498737,
       "recentLrc25": [
-        23.237701191408206,
-        23.045925221389574,
-        21.361729395189297
+        -28.227652455930464,
+        -26.022353027825353,
+        -21.177861165498737
       ],
       "matchedTimeframes": [
         "1H"
