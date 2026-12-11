@@ -1,7 +1,7 @@
 {
   "date": "2026-12-11",
-  "time": "10:43:57",
-  "generatedAt": "2026-12-11T02:43:57.327Z",
+  "time": "17:15:53",
+  "generatedAt": "2026-12-11T09:15:53.391Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -14,28 +14,28 @@
   "matches": 3,
   "opportunities": [
     {
-      "symbol": "CBRSUSDT",
+      "symbol": "HOODUSDT",
       "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc25": -20.829798531840233,
+      "selectedLrc25": -37.10055014428179,
       "recentLrc25": [
-        -21.653227870415474,
-        -20.865513457914794,
-        -20.829798531840233
+        -38.85980108736409,
+        -37.7751375722895,
+        -37.10055014428179
       ],
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "CXMTUSDT",
+      "symbol": "PONSUSDT",
       "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc25": -37.3362095257898,
+      "selectedLrc25": -38.07133441131492,
       "recentLrc25": [
-        -39.546398160437924,
-        -37.874758227910164,
-        -37.3362095257898
+        -43.238503921314,
+        -41.204727961074525,
+        -38.07133441131492
       ],
       "matchedTimeframes": [
         "1H"
@@ -45,11 +45,11 @@
       "symbol": "SNXXUSDT",
       "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc25": -31.571743104792805,
+      "selectedLrc25": -35.58482419942241,
       "recentLrc25": [
-        -33.044965504600455,
-        -31.77226005768128,
-        -31.571743104792805
+        -36.35168136876382,
+        -35.95576391233379,
+        -35.58482419942241
       ],
       "matchedTimeframes": [
         "1H"
