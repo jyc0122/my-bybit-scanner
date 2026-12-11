@@ -1,7 +1,7 @@
 {
   "date": "2026-12-11",
-  "time": "07:53:58",
-  "generatedAt": "2026-12-10T23:53:58.592Z",
+  "time": "08:55:00",
+  "generatedAt": "2026-12-11T00:55:00.007Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,23 +11,8 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 1,
-  "opportunities": [
-    {
-      "symbol": "CTUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": -21.177861165498737,
-      "recentLrc25": [
-        -28.227652455930464,
-        -26.022353027825353,
-        -21.177861165498737
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    }
-  ],
+  "matches": 0,
+  "opportunities": [],
   "errors": [],
-  "notify": true
+  "notify": false
 }
