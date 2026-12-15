@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-15",
-  "time": "05:45:43",
-  "generatedAt": "2026-12-14T21:45:43.314Z",
+  "date": "2026-12-16",
+  "time": "00:34:38",
+  "generatedAt": "2026-12-15T16:34:38.210Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,90 +11,20 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 6,
+  "matches": 1,
   "opportunities": [
     {
-      "symbol": "CTUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": -30.411130583003878,
-      "recentLrc25": [
-        -36.3617941118788,
-        -32.85967764139107,
-        -30.411130583003878
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "KORUUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": -26.683535812357636,
-      "recentLrc25": [
-        -29.88184328428833,
-        -28.20752183969242,
-        -26.683535812357636
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "MINIMAXUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": -36.34176502033613,
-      "recentLrc25": [
-        -42.567821567482916,
-        -40.72918575419787,
-        -36.34176502033613
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "PONSUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": -21.59372180747589,
-      "recentLrc25": [
-        -27.37129525803121,
-        -24.938997715380673,
-        -21.59372180747589
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "UNITREEUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": -22.684718285299322,
-      "recentLrc25": [
-        -28.688646217121278,
-        -25.655845983811666,
-        -22.684718285299322
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "WLFIUSDT",
+      "symbol": "CHIPUSDT",
       "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 30.044373292974036,
+      "selectedTimeframe": "15m",
+      "selectedLrc25": 20.615487418797155,
       "recentLrc25": [
-        34.95825465964568,
-        33.841058883127346,
-        30.044373292974036
+        29.03224382314783,
+        26.900169133572557,
+        20.615487418797155
       ],
       "matchedTimeframes": [
-        "1H"
+        "15m"
       ]
     }
   ],
