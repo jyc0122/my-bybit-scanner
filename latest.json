@@ -1,7 +1,7 @@
 {
   "date": "2026-12-19",
-  "time": "00:46:29",
-  "generatedAt": "2026-12-18T16:46:29.935Z",
+  "time": "01:34:06",
+  "generatedAt": "2026-12-18T17:34:06.268Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,17 +11,31 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 2,
+  "matches": 4,
   "opportunities": [
     {
-      "symbol": "PONSUSDT",
+      "symbol": "DRAMUSDT",
       "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc25": -20.5118451923928,
+      "selectedLrc25": -31.153390853855388,
       "recentLrc25": [
-        -28.283161820175824,
-        -24.169293519709626,
-        -20.5118451923928
+        -31.97171295074961,
+        -31.487570787967606,
+        -31.153390853855388
+      ],
+      "matchedTimeframes": [
+        "1H"
+      ]
+    },
+    {
+      "symbol": "KORUUSDT",
+      "side": "long",
+      "selectedTimeframe": "1H",
+      "selectedLrc25": -32.91719244628813,
+      "recentLrc25": [
+        -35.86532745526711,
+        -35.26187982996753,
+        -32.91719244628813
       ],
       "matchedTimeframes": [
         "1H"
@@ -31,14 +45,28 @@
       "symbol": "SNXXUSDT",
       "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc25": -32.05272587472101,
+      "selectedLrc25": -31.959783357866815,
       "recentLrc25": [
-        -36.67658762419764,
         -33.654023482828954,
-        -32.05272587472101
+        -32.05272587472101,
+        -31.959783357866815
       ],
       "matchedTimeframes": [
         "1H"
+      ]
+    },
+    {
+      "symbol": "ATOMUSDT",
+      "side": "short",
+      "selectedTimeframe": "15m",
+      "selectedLrc25": 33.424811182603825,
+      "recentLrc25": [
+        35.70409660057237,
+        35.05113674744575,
+        33.424811182603825
+      ],
+      "matchedTimeframes": [
+        "15m"
       ]
     }
   ],
