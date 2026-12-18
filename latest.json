@@ -1,7 +1,7 @@
 {
   "date": "2026-12-19",
-  "time": "01:34:06",
-  "generatedAt": "2026-12-18T17:34:06.268Z",
+  "time": "05:06:49",
+  "generatedAt": "2026-12-18T21:06:49.082Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,59 +11,73 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 4,
+  "matches": 5,
   "opportunities": [
     {
-      "symbol": "DRAMUSDT",
+      "symbol": "ENAUSDT",
       "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc25": -31.153390853855388,
+      "selectedLrc25": -23.27359847433722,
       "recentLrc25": [
-        -31.97171295074961,
-        -31.487570787967606,
-        -31.153390853855388
+        -33.33912501890713,
+        -29.776471843177635,
+        -23.27359847433722
       ],
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "KORUUSDT",
+      "symbol": "UNITREEUSDT",
       "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc25": -32.91719244628813,
+      "selectedLrc25": -35.3671147491689,
       "recentLrc25": [
-        -35.86532745526711,
-        -35.26187982996753,
-        -32.91719244628813
+        -42.573522846452114,
+        -39.65358598988838,
+        -35.3671147491689
       ],
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "SNXXUSDT",
+      "symbol": "USELESSUSDT",
       "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc25": -31.959783357866815,
+      "selectedLrc25": -29.005693247215223,
       "recentLrc25": [
-        -33.654023482828954,
-        -32.05272587472101,
-        -31.959783357866815
+        -30.434915427591143,
+        -30.35749787712039,
+        -29.005693247215223
       ],
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "ATOMUSDT",
+      "symbol": "XAGUSDT",
+      "side": "long",
+      "selectedTimeframe": "1H",
+      "selectedLrc25": -26.26811124683316,
+      "recentLrc25": [
+        -33.73738212908547,
+        -30.497192693171666,
+        -26.26811124683316
+      ],
+      "matchedTimeframes": [
+        "1H"
+      ]
+    },
+    {
+      "symbol": "EWYUSDT",
       "side": "short",
       "selectedTimeframe": "15m",
-      "selectedLrc25": 33.424811182603825,
+      "selectedLrc25": 32.071050108045064,
       "recentLrc25": [
-        35.70409660057237,
-        35.05113674744575,
-        33.424811182603825
+        37.097046044197626,
+        34.54487070631039,
+        32.071050108045064
       ],
       "matchedTimeframes": [
         "15m"
