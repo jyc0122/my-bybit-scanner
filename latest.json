@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-18",
-  "time": "19:02:05",
-  "generatedAt": "2026-12-18T11:02:05.934Z",
+  "date": "2026-12-19",
+  "time": "00:46:29",
+  "generatedAt": "2026-12-18T16:46:29.935Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -14,31 +14,31 @@
   "matches": 2,
   "opportunities": [
     {
-      "symbol": "METUSDT",
-      "side": "short",
+      "symbol": "PONSUSDT",
+      "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc25": 34.107702019547496,
+      "selectedLrc25": -20.5118451923928,
       "recentLrc25": [
-        38.890254803495516,
-        37.278536366070114,
-        34.107702019547496
+        -28.283161820175824,
+        -24.169293519709626,
+        -20.5118451923928
       ],
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "WUSDT",
-      "side": "short",
-      "selectedTimeframe": "15m",
-      "selectedLrc25": 26.39364687921893,
+      "symbol": "SNXXUSDT",
+      "side": "long",
+      "selectedTimeframe": "1H",
+      "selectedLrc25": -32.05272587472101,
       "recentLrc25": [
-        28.93155479818379,
-        28.83511466473199,
-        26.39364687921893
+        -36.67658762419764,
+        -33.654023482828954,
+        -32.05272587472101
       ],
       "matchedTimeframes": [
-        "15m"
+        "1H"
       ]
     }
   ],
