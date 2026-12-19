@@ -1,7 +1,7 @@
 {
   "date": "2026-12-20",
-  "time": "00:57:21",
-  "generatedAt": "2026-12-19T16:57:21.651Z",
+  "time": "02:15:20",
+  "generatedAt": "2026-12-19T18:15:20.288Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,45 +11,31 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 3,
+  "matches": 2,
   "opportunities": [
     {
       "symbol": "TRUMPUSDT",
       "side": "short",
       "selectedTimeframe": "1H",
-      "selectedLrc25": 32.45217610186434,
+      "selectedLrc25": 29.217846046837753,
       "recentLrc25": [
-        38.2644576605355,
-        34.488498763724344,
-        32.45217610186434
+        32.45217610186434,
+        32.251194798708646,
+        29.217846046837753
       ],
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "1000PEPEUSDT",
+      "symbol": "STRKUSDT",
       "side": "long",
       "selectedTimeframe": "15m",
-      "selectedLrc25": -29.72430051986625,
+      "selectedLrc25": -27.038250079455903,
       "recentLrc25": [
-        -32.11072539443562,
-        -31.64871275763789,
-        -29.72430051986625
-      ],
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "ORCLUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc25": -26.031857115396733,
-      "recentLrc25": [
-        -31.65082796886002,
-        -30.242012244520108,
-        -26.031857115396733
+        -28.317357799242604,
+        -27.61302782308449,
+        -27.038250079455903
       ],
       "matchedTimeframes": [
         "15m"
