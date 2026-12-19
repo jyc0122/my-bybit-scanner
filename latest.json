@@ -1,7 +1,7 @@
 {
   "date": "2026-12-20",
-  "time": "02:15:20",
-  "generatedAt": "2026-12-19T18:15:20.288Z",
+  "time": "04:13:48",
+  "generatedAt": "2026-12-19T20:13:48.458Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,31 +11,87 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 2,
+  "matches": 6,
   "opportunities": [
     {
-      "symbol": "TRUMPUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 29.217846046837753,
+      "symbol": "1000PEPEUSDT",
+      "side": "long",
+      "selectedTimeframe": "15m",
+      "selectedLrc25": -20.023021966934635,
       "recentLrc25": [
-        32.45217610186434,
-        32.251194798708646,
-        29.217846046837753
+        -24.447275312404376,
+        -21.55939080097992,
+        -20.023021966934635
       ],
       "matchedTimeframes": [
-        "1H"
+        "15m"
       ]
     },
     {
-      "symbol": "STRKUSDT",
+      "symbol": "ARMUSDT",
       "side": "long",
       "selectedTimeframe": "15m",
-      "selectedLrc25": -27.038250079455903,
+      "selectedLrc25": -41.97246498486418,
       "recentLrc25": [
-        -28.317357799242604,
-        -27.61302782308449,
-        -27.038250079455903
+        -43.28043527995998,
+        -42.56233109716279,
+        -41.97246498486418
+      ],
+      "matchedTimeframes": [
+        "15m"
+      ]
+    },
+    {
+      "symbol": "DELLUSDT",
+      "side": "long",
+      "selectedTimeframe": "15m",
+      "selectedLrc25": -34.665348998942534,
+      "recentLrc25": [
+        -38.12280175465357,
+        -36.47611841975694,
+        -34.665348998942534
+      ],
+      "matchedTimeframes": [
+        "15m"
+      ]
+    },
+    {
+      "symbol": "KORUUSDT",
+      "side": "long",
+      "selectedTimeframe": "15m",
+      "selectedLrc25": -34.12831565421465,
+      "recentLrc25": [
+        -35.47264418939727,
+        -35.27054367289181,
+        -34.12831565421465
+      ],
+      "matchedTimeframes": [
+        "15m"
+      ]
+    },
+    {
+      "symbol": "LITEUSDT",
+      "side": "long",
+      "selectedTimeframe": "15m",
+      "selectedLrc25": -40.93969504047872,
+      "recentLrc25": [
+        -42.019073030817204,
+        -41.75660502570719,
+        -40.93969504047872
+      ],
+      "matchedTimeframes": [
+        "15m"
+      ]
+    },
+    {
+      "symbol": "RKLBUSDT",
+      "side": "long",
+      "selectedTimeframe": "15m",
+      "selectedLrc25": -38.85990745133585,
+      "recentLrc25": [
+        -42.620420668068355,
+        -40.71916913681398,
+        -38.85990745133585
       ],
       "matchedTimeframes": [
         "15m"
