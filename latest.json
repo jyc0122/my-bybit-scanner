@@ -1,7 +1,7 @@
 {
   "date": "2026-12-19",
-  "time": "08:24:12",
-  "generatedAt": "2026-12-19T00:24:12.312Z",
+  "time": "14:07:44",
+  "generatedAt": "2026-12-19T06:07:44.258Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,23 +11,8 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 1,
-  "opportunities": [
-    {
-      "symbol": "CBRSUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc25": -29.618599775286917,
-      "recentLrc25": [
-        -31.280461232451223,
-        -30.211408124195685,
-        -29.618599775286917
-      ],
-      "matchedTimeframes": [
-        "15m"
-      ]
-    }
-  ],
+  "matches": 0,
+  "opportunities": [],
   "errors": [],
-  "notify": true
+  "notify": false
 }
