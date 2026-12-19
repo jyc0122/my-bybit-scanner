@@ -1,7 +1,7 @@
 {
   "date": "2026-12-19",
-  "time": "16:11:16",
-  "generatedAt": "2026-12-19T08:11:16.238Z",
+  "time": "19:55:11",
+  "generatedAt": "2026-12-19T11:55:11.097Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -14,14 +14,14 @@
   "matches": 1,
   "opportunities": [
     {
-      "symbol": "PONSUSDT",
+      "symbol": "CRWVUSDT",
       "side": "long",
       "selectedTimeframe": "15m",
-      "selectedLrc25": -20.771053844121816,
+      "selectedLrc25": -21.64927022758141,
       "recentLrc25": [
-        -38.5148565565773,
-        -35.99666821521094,
-        -20.771053844121816
+        -25.68007005707784,
+        -22.228426911687208,
+        -21.64927022758141
       ],
       "matchedTimeframes": [
         "15m"
