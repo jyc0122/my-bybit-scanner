@@ -1,7 +1,7 @@
 {
   "date": "2026-12-20",
-  "time": "07:01:19",
-  "generatedAt": "2026-12-19T23:01:19.119Z",
+  "time": "08:46:26",
+  "generatedAt": "2026-12-20T00:46:26.258Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,31 +11,17 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 2,
+  "matches": 1,
   "opportunities": [
     {
-      "symbol": "MAGICUSDT",
+      "symbol": "MUUSDT",
       "side": "long",
       "selectedTimeframe": "15m",
-      "selectedLrc25": -27.635095112382146,
+      "selectedLrc25": -26.8382158058859,
       "recentLrc25": [
-        -36.0998952709414,
-        -32.448553885533805,
-        -27.635095112382146
-      ],
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "MUBARAKUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc25": -32.024822851607745,
-      "recentLrc25": [
-        -36.386423089018564,
-        -35.112332798514466,
-        -32.024822851607745
+        -28.766137578342693,
+        -27.607873595183683,
+        -26.8382158058859
       ],
       "matchedTimeframes": [
         "15m"
