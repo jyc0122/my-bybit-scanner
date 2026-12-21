@@ -1,7 +1,7 @@
 {
   "date": "2026-12-21",
-  "time": "13:25:10",
-  "generatedAt": "2026-12-21T05:25:10.335Z",
+  "time": "16:38:25",
+  "generatedAt": "2026-12-21T08:38:25.268Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,45 +11,17 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 3,
+  "matches": 1,
   "opportunities": [
-    {
-      "symbol": "CBRSUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": -21.40488270549778,
-      "recentLrc25": [
-        -30.831855583725744,
-        -28.910374922347287,
-        -21.40488270549778
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "ENAUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": -21.012575633682495,
-      "recentLrc25": [
-        -24.937812288514184,
-        -22.02736510311745,
-        -21.012575633682495
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
     {
       "symbol": "CTUSDT",
       "side": "long",
       "selectedTimeframe": "15m",
-      "selectedLrc25": -43.074760803684036,
+      "selectedLrc25": -29.47386597236486,
       "recentLrc25": [
-        -44.19930406522611,
-        -43.72213346830023,
-        -43.074760803684036
+        -30.53302838948636,
+        -29.664977882150342,
+        -29.47386597236486
       ],
       "matchedTimeframes": [
         "15m"
