@@ -1,7 +1,7 @@
 {
   "date": "2026-12-22",
-  "time": "11:52:17",
-  "generatedAt": "2026-12-22T03:52:17.872Z",
+  "time": "16:39:18",
+  "generatedAt": "2026-12-22T08:39:18.051Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,73 +11,31 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 5,
+  "matches": 2,
   "opportunities": [
     {
-      "symbol": "1000PEPEUSDT",
+      "symbol": "CRWVUSDT",
       "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc25": -32.5389763469764,
+      "selectedLrc25": -36.013564893590946,
       "recentLrc25": [
-        -37.17527646821031,
-        -35.998327140377015,
-        -32.5389763469764
+        -40.175322496458186,
+        -38.77251205585153,
+        -36.013564893590946
       ],
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "PONSUSDT",
-      "side": "long",
+      "symbol": "TRUTHUSDT",
+      "side": "short",
       "selectedTimeframe": "1H",
-      "selectedLrc25": -34.47544423891715,
+      "selectedLrc25": 23.86358252420823,
       "recentLrc25": [
-        -38.67855026448467,
-        -37.22818705317436,
-        -34.47544423891715
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "STRKUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": -33.62931027929388,
-      "recentLrc25": [
-        -35.79316092987678,
-        -35.076119197689096,
-        -33.62931027929388
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "USELESSUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": -35.4634708099545,
-      "recentLrc25": [
-        -37.25233822290764,
-        -36.22411641988313,
-        -35.4634708099545
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "VVVUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": -29.085308326071427,
-      "recentLrc25": [
-        -32.57185529010152,
-        -32.24549092913302,
-        -29.085308326071427
+        28.574165015306892,
+        28.30190423118917,
+        23.86358252420823
       ],
       "matchedTimeframes": [
         "1H"
