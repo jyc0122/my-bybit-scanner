@@ -1,7 +1,7 @@
 {
   "date": "2026-12-22",
-  "time": "16:39:18",
-  "generatedAt": "2026-12-22T08:39:18.051Z",
+  "time": "19:26:50",
+  "generatedAt": "2026-12-22T11:26:50.461Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -17,25 +17,25 @@
       "symbol": "CRWVUSDT",
       "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc25": -36.013564893590946,
+      "selectedLrc25": -34.642871303401904,
       "recentLrc25": [
-        -40.175322496458186,
-        -38.77251205585153,
-        -36.013564893590946
+        -36.384682127644844,
+        -35.82697217074818,
+        -34.642871303401904
       ],
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "TRUTHUSDT",
-      "side": "short",
+      "symbol": "MAGICUSDT",
+      "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc25": 23.86358252420823,
+      "selectedLrc25": -21.633157696068483,
       "recentLrc25": [
-        28.574165015306892,
-        28.30190423118917,
-        23.86358252420823
+        -29.159782224269247,
+        -25.674947434083,
+        -21.633157696068483
       ],
       "matchedTimeframes": [
         "1H"
