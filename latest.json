@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-24",
-  "time": "21:43:05",
-  "generatedAt": "2026-12-24T13:43:05.648Z",
+  "date": "2026-12-25",
+  "time": "02:31:04",
+  "generatedAt": "2026-12-24T18:31:04.963Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,185 +11,73 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 13,
+  "matches": 5,
   "opportunities": [
-    {
-      "symbol": "BOMEUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 34.565683287760194,
-      "recentLrc25": [
-        37.873274113774954,
-        36.97367262537585,
-        34.565683287760194
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "GLWUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 24.74139779372032,
-      "recentLrc25": [
-        28.46677188190961,
-        27.700775960251555,
-        24.74139779372032
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "LITUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 29.426054859356526,
-      "recentLrc25": [
-        33.20283941221579,
-        30.109915028416893,
-        29.426054859356526
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "NVDAUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 33.1947749530745,
-      "recentLrc25": [
-        37.7962068356697,
-        36.4295585666278,
-        33.1947749530745
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "ONDOUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 38.02496830354793,
-      "recentLrc25": [
-        40.0506238576425,
-        39.415942376339586,
-        38.02496830354793
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "QCOMUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 24.689968548438596,
-      "recentLrc25": [
-        31.116059074848916,
-        29.250309268617958,
-        24.689968548438596
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
     {
       "symbol": "TAOUSDT",
       "side": "short",
       "selectedTimeframe": "1H",
-      "selectedLrc25": 35.39381944503686,
+      "selectedLrc25": 21.84130822915381,
       "recentLrc25": [
-        38.48944698842181,
-        37.164263245112046,
-        35.39381944503686
+        24.002087848921793,
+        21.91856168846449,
+        21.84130822915381
       ],
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "TSLAUSDT",
+      "symbol": "UNITREEUSDT",
       "side": "short",
       "selectedTimeframe": "1H",
-      "selectedLrc25": 29.22645356360202,
+      "selectedLrc25": 41.63288026407167,
       "recentLrc25": [
-        29.64974721860185,
-        29.58691192415147,
-        29.22645356360202
+        43.93598934717884,
+        42.98888139498015,
+        41.63288026407167
       ],
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "TSMUSDT",
+      "symbol": "XAUUSDT",
       "side": "short",
       "selectedTimeframe": "1H",
-      "selectedLrc25": 32.53967104151428,
+      "selectedLrc25": 24.76889373722921,
       "recentLrc25": [
-        37.63601544120731,
-        35.85142184682018,
-        32.53967104151428
+        30.156091542561654,
+        26.511452478031263,
+        24.76889373722921
       ],
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "UNIUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 34.72393129938542,
-      "recentLrc25": [
-        36.696084571567944,
-        35.92361112202205,
-        34.72393129938542
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "WIFUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 34.94466539023013,
-      "recentLrc25": [
-        36.36735956107063,
-        36.20412772084154,
-        34.94466539023013
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "XAGUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc25": 36.94381868437685,
-      "recentLrc25": [
-        37.4012784577338,
-        37.3141082367372,
-        36.94381868437685
-      ],
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "CTUSDT",
+      "symbol": "ENAUSDT",
       "side": "long",
       "selectedTimeframe": "15m",
-      "selectedLrc25": -20.25247386589084,
+      "selectedLrc25": -22.145342876245802,
       "recentLrc25": [
-        -28.268908614767867,
-        -25.357025686504368,
-        -20.25247386589084
+        -26.01189730086701,
+        -24.6723559471213,
+        -22.145342876245802
+      ],
+      "matchedTimeframes": [
+        "15m"
+      ]
+    },
+    {
+      "symbol": "VVVUSDT",
+      "side": "long",
+      "selectedTimeframe": "15m",
+      "selectedLrc25": -23.734743893541197,
+      "recentLrc25": [
+        -24.912001706249985,
+        -23.972288162368088,
+        -23.734743893541197
       ],
       "matchedTimeframes": [
         "15m"
