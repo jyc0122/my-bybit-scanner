@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
-  "time": "06:43:42",
-  "generatedAt": "2026-12-23T22:43:42.465Z",
+  "time": "08:13:31",
+  "generatedAt": "2026-12-24T00:13:31.622Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,65 +11,8 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 4,
-  "opportunities": [
-    {
-      "symbol": "DOTUSDT",
-      "side": "short",
-      "selectedTimeframe": "15m",
-      "selectedLrc25": 34.504033543779116,
-      "recentLrc25": [
-        37.32231907133531,
-        36.46623485072119,
-        34.504033543779116
-      ],
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "NEARUSDT",
-      "side": "short",
-      "selectedTimeframe": "15m",
-      "selectedLrc25": 31.131296335750857,
-      "recentLrc25": [
-        33.99529874082939,
-        31.62028753103913,
-        31.131296335750857
-      ],
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "RENDERUSDT",
-      "side": "short",
-      "selectedTimeframe": "15m",
-      "selectedLrc25": 25.7483708661243,
-      "recentLrc25": [
-        27.65560243685136,
-        25.760288361396046,
-        25.7483708661243
-      ],
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "SYRUPUSDT",
-      "side": "short",
-      "selectedTimeframe": "15m",
-      "selectedLrc25": 28.744303126370635,
-      "recentLrc25": [
-        33.254818648086896,
-        32.040704810994946,
-        28.744303126370635
-      ],
-      "matchedTimeframes": [
-        "15m"
-      ]
-    }
-  ],
+  "matches": 0,
+  "opportunities": [],
   "errors": [],
-  "notify": true
+  "notify": false
 }
