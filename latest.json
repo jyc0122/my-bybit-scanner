@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
-  "time": "08:13:31",
-  "generatedAt": "2026-12-24T00:13:31.622Z",
+  "time": "11:04:34",
+  "generatedAt": "2026-12-24T03:04:34.555Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,8 +11,65 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 0,
-  "opportunities": [],
+  "matches": 4,
+  "opportunities": [
+    {
+      "symbol": "CFXUSDT",
+      "side": "short",
+      "selectedTimeframe": "1H",
+      "selectedLrc25": 31.49388952427008,
+      "recentLrc25": [
+        32.57615285428872,
+        32.316740691556255,
+        31.49388952427008
+      ],
+      "matchedTimeframes": [
+        "1H"
+      ]
+    },
+    {
+      "symbol": "SUSDT",
+      "side": "short",
+      "selectedTimeframe": "1H",
+      "selectedLrc25": 33.94938041680177,
+      "recentLrc25": [
+        36.24396091699935,
+        35.79300472105648,
+        33.94938041680177
+      ],
+      "matchedTimeframes": [
+        "1H"
+      ]
+    },
+    {
+      "symbol": "PLTRUSDT",
+      "side": "long",
+      "selectedTimeframe": "15m",
+      "selectedLrc25": -25.089747318205376,
+      "recentLrc25": [
+        -27.944816239683277,
+        -27.49509577379652,
+        -25.089747318205376
+      ],
+      "matchedTimeframes": [
+        "15m"
+      ]
+    },
+    {
+      "symbol": "WUSDT",
+      "side": "short",
+      "selectedTimeframe": "15m",
+      "selectedLrc25": 31.070720839858343,
+      "recentLrc25": [
+        35.85472059133989,
+        33.47550416015945,
+        31.070720839858343
+      ],
+      "matchedTimeframes": [
+        "15m"
+      ]
+    }
+  ],
   "errors": [],
-  "notify": false
+  "notify": true
 }
