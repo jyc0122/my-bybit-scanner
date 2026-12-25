@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071019">
-  <title>Multi-Source LRC25 Weakening Scanner</title>
+  <title>Multi-Source LRC21 Structure Scanner</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -12,8 +12,8 @@
     <header class="topbar">
       <div class="brand">
         <span class="eyebrow">BYBIT + BINANCE + OKX · PUBLIC FUTURES DATA</span>
-        <h1>LRC25 Weakening Scanner</h1>
-        <p>日线与4H同向时，寻找1H或15m反向且连续减弱后的顺势机会。</p>
+        <h1>LRC21 Structure Scanner</h1>
+        <p>日线与4H同向时，寻找1H或15m反向且前一波段形成 LL 或 HH后的顺势机会。</p>
       </div>
       <div class="connection-card" id="connectionCard">
         <span class="status-dot" id="statusDot"></span>
@@ -26,12 +26,12 @@
     </header>
 
     <section class="rule-strip" aria-label="扫描规则">
-      <div><span>基准</span><strong>日线与4H LRC25同向</strong></div>
+      <div><span>基准</span><strong>日线与4H LRC21同向</strong></div>
       <div><span>机会</span><strong>1H / 15m</strong></div>
-      <div><span>方向</span><strong>机会周期 LRC25 与基准反向</strong></div>
-      <div><span>减弱</span><strong>连续3根 LRC25 绝对角度下降</strong></div>
+      <div><span>方向</span><strong>机会周期 LRC21 与基准反向</strong></div>
+      <div><span>结构</span><strong>空头前一负段 LL · 多头前一正段 HH</strong></div>
       <div><span>角度</span><strong>当前绝对角度 &gt; 20°</strong></div>
-      <div><span>15m确认</span><strong>1H LRC25 与交易方向一致</strong></div>
+      <div><span>15m确认</span><strong>1H LRC21 与交易方向一致</strong></div>
       <div><span>多周期</span><strong>只显示符合条件的最大周期</strong></div>
       <div><span>模式</span><strong>只读扫描</strong></div>
     </section>
@@ -115,17 +115,17 @@
           <section class="metric-grid">
             <article><span>OPPORTUNITY SIDE</span><strong id="opportunitySide">—</strong><small>顺日线方向的机会</small></article>
             <article class="touch-metric"><span>MAX OPPORTUNITY TIMEFRAME</span><strong id="lrcTimeframe">—</strong><small>1H / 15m 中最大的机会</small></article>
-            <article class="touch-metric"><span>CURRENT LRC25</span><strong id="lrc25Signal">—</strong><small id="lrc25Meta">当前角度 —</small></article>
-            <article class="touch-metric"><span>4H LRC25</span><strong id="h4Lrc25Signal">—</strong><small>与日线同向的基准角度</small></article>
+            <article class="touch-metric"><span>CURRENT LRC21</span><strong id="lrc21Signal">—</strong><small id="lrc21Meta">当前角度 —</small></article>
+            <article class="touch-metric"><span>4H LRC21</span><strong id="h4Lrc21Signal">—</strong><small>与日线同向的基准角度</small></article>
             <article class="touch-metric"><span>ALL MATCHES</span><strong id="matchedTimeframes">—</strong><small>全部反向周期</small></article>
-            <article class="status-metric"><span>SCREEN STATUS</span><strong id="statusValue">—</strong><small>反向LRC25连续3根减弱且当前角度大于20°</small></article>
+            <article class="status-metric"><span>SCREEN STATUS</span><strong id="statusValue">—</strong><small>前一同向波段的价格结构</small></article>
           </section>
         </div>
       </section>
     </main>
 
     <footer>
-      <span>数据：Bybit V5 / Binance USDⓈ-M Futures / OKX 公共行情 · LRC25 连续减弱机会扫描</span>
+      <span>数据：Bybit V5 / Binance USDⓈ-M Futures / OKX 公共行情 · LRC21 结构机会扫描</span>
       <span>仅供研究，不构成投资建议</span>
     </footer>
   </div>

@@ -47,20 +47,20 @@ function opportunityRows(results) {
     symbol: item.symbol,
     side: item.side,
     selectedTimeframe: item.selectedTimeframe,
-    selectedLrc25: item.selectedLrc25Angle,
-    recentLrc25: item.selectedRecentLrc25Angles,
+    selectedLrc21: item.selectedLrc21Angle,
+    structure: item.selectedStructure,
     matchedTimeframes: item.matchedTimeframes,
   }));
 }
 
 function opportunityMarkdown(results) {
-  if (!results.length) return "本次没有发现与日线 LRC25 方向相反的周期。";
+  if (!results.length) return "本次没有符合结构条件的机会。";
   const rows = results.map((item) => (
-    `| ${item.symbol} | ${item.selectedTimeframe} | ${item.side} | ${Number(item.selectedLrc25Angle).toFixed(6)}° |`
+    `| ${item.symbol} | ${item.selectedTimeframe} | ${item.side} | ${Number(item.selectedLrc21Angle).toFixed(6)}° | ${item.selectedStructure} |`
   ));
   return [
-    "| Symbol | Timeframe | Opportunity | LRC25 |",
-    "|---|---:|---|---:|",
+    "| Symbol | Timeframe | Opportunity | LRC21 | Structure |",
+    "|---|---:|---|---:|---|",
     ...rows,
   ].join("\n");
 }
@@ -101,7 +101,7 @@ try {
     notify: opportunities.length > 0,
   };
   const notification = [
-    `## OKX LRC25 连续减弱机会｜${singaporeDate} ${singaporeTime} SGT`,
+    `## OKX LRC21 结构机会｜${singaporeDate} ${singaporeTime} SGT`,
     "",
     opportunityMarkdown(job.results),
   ].join("\n");

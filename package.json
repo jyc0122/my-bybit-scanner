@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Read-only multi-source scanner for weakening countertrend LRC25 opportunities against aligned daily and 4H LRC25",
+  "description": "Read-only multi-source scanner for structure countertrend LRC21 opportunities against aligned daily and 4H LRC21",
   "scripts": {
     "start": "node server.mjs",
     "check": "node --check server.mjs && node --check public/app.js && node --check scripts/cloud-hourly.mjs && node --check scripts/telegram-notify.mjs",

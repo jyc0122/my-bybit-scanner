@@ -13,26 +13,26 @@ if (!token || !chatId) {
 const latest = JSON.parse(await readFile(inputPath, "utf8"));
 const opportunities = Array.isArray(latest.opportunities)
   ? [...latest.opportunities].sort((left, right) => {
-      const leftLrc25 = Number(left.selectedLrc25);
-      const rightLrc25 = Number(right.selectedLrc25);
-      if (!Number.isFinite(leftLrc25)) return Number.isFinite(rightLrc25) ? 1 : 0;
-      if (!Number.isFinite(rightLrc25)) return -1;
-      return rightLrc25 - leftLrc25;
+      const leftLrc21 = Number(left.selectedLrc21);
+      const rightLrc21 = Number(right.selectedLrc21);
+      if (!Number.isFinite(leftLrc21)) return Number.isFinite(rightLrc21) ? 1 : 0;
+      if (!Number.isFinite(rightLrc21)) return -1;
+      return rightLrc21 - leftLrc21;
     })
   : [];
 
 if (!latest.notify || opportunities.length === 0) {
-  console.log("No LRC25 weakening opportunities; skipping Telegram notification.");
+  console.log("No LRC21 structure opportunities; skipping Telegram notification.");
   process.exit(0);
 }
 
 const sideLabel = (side) => side === "long" ? "多" : side === "short" ? "空" : side;
 const angle = (value) => Number.isFinite(Number(value)) ? `${Number(value).toFixed(2)}°` : "—";
-const header = `OKX LRC25 连续减弱机会 | ${latest.date} ${latest.time} SGT`;
+const header = `OKX LRC21 结构机会 | ${latest.date} ${latest.time} SGT`;
 const lines = opportunities.map((item) => [
   item.symbol,
   `${item.selectedTimeframe}${sideLabel(item.side)}机会`,
-  `LRC25 ${angle(item.selectedLrc25)}`,
+  `LRC21 ${angle(item.selectedLrc21)} | ${item.structure}`,
 ].join(" | "));
 
 const messages = [];
@@ -62,4 +62,4 @@ for (const text of messages) {
   }
 }
 
-console.log(`Sent ${opportunities.length} LRC25 weakening opportunity pair(s) in ${messages.length} Telegram message(s).`);
+console.log(`Sent ${opportunities.length} LRC21 structure opportunity pair(s) in ${messages.length} Telegram message(s).`);

@@ -200,13 +200,13 @@ function filteredResults() {
 function renderResults() {
   const rows = filteredResults();
   if (!rows.length) {
-    els.resultList.innerHTML = `<div class="empty-mini">${state.jobId ? "正在寻找符合 LRC25 条件的品种…" : "暂无匹配结果"}</div>`;
+    els.resultList.innerHTML = `<div class="empty-mini">${state.jobId ? "正在寻找符合 LRC21 条件的品种…" : "暂无匹配结果"}</div>`;
     return;
   }
   els.resultList.innerHTML = rows.map((item) => `
     <button class="result-row ${item.side === "short" ? "short" : ""} ${item.symbol === state.selectedSymbol ? "active" : ""}" type="button" data-symbol="${escapeHtml(item.symbol)}">
       <span><strong>${escapeHtml(item.symbol)}</strong><small>${escapeHtml(item.category)} · ${escapeHtml(item.name)}</small></span>
-      <span class="row-side"><b>${escapeHtml(item.selectedTimeframe)} ${item.side === "long" ? "多头" : "空头"}机会</b><small>LRC25 ${formatAngle(item.selectedLrc25Angle)} · 连续3根减弱</small></span>
+      <span class="row-side"><b>${escapeHtml(item.selectedTimeframe)} ${item.side === "long" ? "多头" : "空头"}机会</b><small>LRC21 ${formatAngle(item.selectedLrc21Angle)} · ${item.selectedStructure}</small></span>
     </button>`).join("");
   els.resultList.querySelectorAll(".result-row").forEach((row) => row.addEventListener("click", () => selectSymbol(row.dataset.symbol)));
 }
@@ -229,13 +229,13 @@ function selectSymbol(symbol) {
   $("#opportunitySide").textContent = item.side === "long" ? "多 LONG" : "空 SHORT";
   $("#opportunitySide").className = item.side === "long" ? "positive" : "negative";
   $("#lrcTimeframe").textContent = item.selectedTimeframe || "—";
-  $("#lrc25Signal").textContent = formatAngle(item.selectedLrc25Angle);
-  $("#lrc25Signal").className = item.selectedLrc25Side === "long" ? "positive" : "negative";
-  $("#lrc25Meta").textContent = "当前 LRC25 角度";
-  $("#h4Lrc25Signal").textContent = formatAngle(item.h4Lrc25Angle);
-  $("#h4Lrc25Signal").className = item.h4Side === "long" ? "positive" : "negative";
+  $("#lrc21Signal").textContent = formatAngle(item.selectedLrc21Angle);
+  $("#lrc21Signal").className = item.selectedLrc21Side === "long" ? "positive" : "negative";
+  $("#lrc21Meta").textContent = "当前 LRC21 角度";
+  $("#h4Lrc21Signal").textContent = formatAngle(item.h4Lrc21Angle);
+  $("#h4Lrc21Signal").className = item.h4Side === "long" ? "positive" : "negative";
   $("#matchedTimeframes").textContent = item.matchedTimeframes.join(" / ");
-  $("#statusValue").textContent = "连续3根减弱";
+  $("#statusValue").textContent = item.selectedStructure;
   $("#statusValue").className = item.side === "long" ? "positive" : "negative";
   renderResults();
 }

@@ -330,7 +330,7 @@ export function normalizeOkxKlines(payload) {
     .filter((bar, index, bars) => index === bars.length - 1 || bar.ts !== bars[index + 1].ts);
 }
 
-function lrcAngle(bars, length = 25) {
+function lrcAngle(bars, length = 21) {
   if (bars.length < length) return null;
   const window = bars.slice(-length);
   const meanX = (length - 1) * 0.5;
@@ -355,53 +355,68 @@ function lrcSide(angle) {
   return angle > 0 ? "long" : angle < 0 ? "short" : "neutral";
 }
 
-function evaluateLrcOpportunity(bars, timeframe, baselineSide) {
-  if (bars.length < 27) {
-    throw new Error(`Only ${bars.length} closed ${timeframe} bars returned; 27 are required`);
+function previousStructure(bars, side) {
+  // Walk backwards through the two most recent runs of the requested sign.
+  const extremes = [];
+  let inRun = false;
+  for (let i = bars.length - 1; i >= 20; i--) {
+    if (lrcSide(lrcAngle(bars.slice(i - 20, i + 1))) !== side) {
+      if (inRun && extremes.length === 2) break;
+      inRun = false;
+      continue;
+    }
+    const price = side === "short" ? bars[i].l : bars[i].h;
+    if (!inRun) extremes.push(price);
+    else extremes[extremes.length - 1] = side === "short"
+      ? Math.min(extremes.at(-1), price)
+      : Math.max(extremes.at(-1), price);
+    inRun = true;
   }
-  const recentLrc25Angles = [-2, -1, 0].map((offset) => lrcAngle(
-    offset === 0 ? bars : bars.slice(0, offset),
-    25,
-  ));
-  const lrc25Angle = recentLrc25Angles.at(-1);
-  const lrc25CurrentSide = lrcSide(lrc25Angle);
-  const sameDirection = recentLrc25Angles.every((angle) => lrcSide(angle) === lrc25CurrentSide);
-  const weakening3 = sameDirection
-    && Math.abs(recentLrc25Angles[0]) > Math.abs(recentLrc25Angles[1])
-    && Math.abs(recentLrc25Angles[1]) > Math.abs(recentLrc25Angles[2]);
+  const [latest, previous] = extremes;
+  if (previous === undefined) return null;
+  if (side === "short") return latest < previous ? "LL" : latest > previous ? "HL" : "EL";
+  return latest > previous ? "HH" : latest < previous ? "LH" : "EH";
+}
+
+function evaluateLrcOpportunity(bars, timeframe, baselineSide) {
+  if (bars.length < 21) {
+    throw new Error(`Only ${bars.length} closed ${timeframe} bars returned; 21 are required`);
+  }
+  const lrc21Angle = lrcAngle(bars);
+  const lrc21CurrentSide = lrcSide(lrc21Angle);
   const directionPassed = baselineSide !== "neutral"
-    && lrc25CurrentSide !== "neutral"
-    && lrc25CurrentSide !== baselineSide;
-  const anglePassed = Math.abs(lrc25Angle) > 20;
-  const passed = directionPassed && anglePassed && weakening3;
+    && lrc21CurrentSide !== "neutral"
+    && lrc21CurrentSide !== baselineSide;
+  const anglePassed = Math.abs(lrc21Angle) > 20;
+  const structure = directionPassed && anglePassed ? previousStructure(bars, baselineSide) : null;
+  const passed = structure === (baselineSide === "short" ? "LL" : "HH");
   return {
     timeframe,
     passed,
     directionPassed,
     anglePassed,
-    weakening3,
-    recentLrc25Angles,
-    lrc25Side: lrc25CurrentSide,
-    lrc25Angle,
+    structure,
+    lrc21Side: lrc21CurrentSide,
+    lrc21Angle,
     asOf: new Date(bars.at(-1).ts).toISOString().replace("T", " ").slice(0, 16) + " UTC",
   };
 }
 
 export function analyzeSymbol(symbol, dailyBars, m15Bars, h1Bars, h4Bars) {
-  if (dailyBars.length < 25) throw new Error(`Only ${dailyBars.length} closed daily bars returned; 25 are required`);
+  if (dailyBars.length < 21) throw new Error(`Only ${dailyBars.length} closed daily bars returned; 21 are required`);
   const last = dailyBars.at(-1);
   const previous = dailyBars.at(-2);
-  const dailyLrc25Angle = lrcAngle(dailyBars, 25);
-  const dailySide = lrcSide(dailyLrc25Angle);
-  if (h4Bars.length < 25) throw new Error(`Only ${h4Bars.length} closed 4H bars returned; 25 are required`);
-  const h4Lrc25Angle = lrcAngle(h4Bars, 25);
-  const h4Side = lrcSide(h4Lrc25Angle);
+  const dailyLrc21Angle = lrcAngle(dailyBars, 21);
+  const dailySide = lrcSide(dailyLrc21Angle);
+  if (h4Bars.length < 21) throw new Error(`Only ${h4Bars.length} closed 4H bars returned; 21 are required`);
+  const h4Lrc21Angle = lrcAngle(h4Bars, 21);
+  const h4Side = lrcSide(h4Lrc21Angle);
   const baselinePassed = dailySide !== "neutral" && h4Side === dailySide;
   const h1Confirmation = evaluateLrcOpportunity(h1Bars, "1H", dailySide);
   const m15Confirmation = evaluateLrcOpportunity(m15Bars, "15m", dailySide);
-  const h1ConfirmsM15 = h1Confirmation.lrc25Side === dailySide;
+  const h1ConfirmsM15 = h1Confirmation.lrc21Side === dailySide;
   m15Confirmation.higherTimeframe = "1H";
-  m15Confirmation.higherTimeframeSide = h1Confirmation.lrc25Side;
+  m15Confirmation.higherTimeframeSide = h1Confirmation.lrc21Side;
   m15Confirmation.higherTimeframePassed = h1ConfirmsM15;
   m15Confirmation.passed = m15Confirmation.passed && h1ConfirmsM15;
   const confirmations = [m15Confirmation, h1Confirmation];
@@ -418,9 +433,9 @@ export function analyzeSymbol(symbol, dailyBars, m15Bars, h1Bars, h4Bars) {
     market: symbol.market,
     side,
     dailySide,
-    dailyLrc25Angle,
+    dailyLrc21Angle,
     h4Side,
-    h4Lrc25Angle,
+    h4Lrc21Angle,
     baselinePassed,
     close: last.c,
     changePct: previous ? (last.c / previous.c - 1) * 100 : 0,
@@ -428,10 +443,9 @@ export function analyzeSymbol(symbol, dailyBars, m15Bars, h1Bars, h4Bars) {
     confirmations,
     signalSide: side,
     selectedTimeframe: selectedConfirmation?.timeframe || null,
-    selectedLrc25Side: selectedConfirmation?.lrc25Side || "neutral",
-    selectedLrc25Angle: selectedConfirmation?.lrc25Angle ?? null,
-    selectedRecentLrc25Angles: selectedConfirmation?.recentLrc25Angles || [],
-    selectedLrc25Weakening3: selectedConfirmation?.weakening3 || false,
+    selectedLrc21Side: selectedConfirmation?.lrc21Side || "neutral",
+    selectedLrc21Angle: selectedConfirmation?.lrc21Angle ?? null,
+    selectedStructure: selectedConfirmation?.structure ?? null,
     matchedTimeframes: matchedTimeframes.map((item) => item.timeframe),
     qualifyingTimeframes: selectedConfirmation ? [selectedConfirmation.timeframe] : [],
     asOf: last.t,
@@ -692,7 +706,7 @@ export function createScannerServer() {
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   createScannerServer().listen(PORT, HOST, () => {
-    console.log(`Multi-source LRC25 Weakening Scanner: http://${HOST}:${PORT}`);
+    console.log(`Multi-source LRC21 Structure Scanner: http://${HOST}:${PORT}`);
     console.log(`Bybit market data: ${BYBIT_API_BASE}`);
     console.log(`Binance market data: ${BINANCE_API_BASE}`);
     console.log(`OKX market data: ${OKX_API_BASE}`);
