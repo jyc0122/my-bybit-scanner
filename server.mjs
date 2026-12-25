@@ -358,11 +358,23 @@ function lrcSide(angle) {
 function previousStructure(bars, side) {
   // Walk backwards through the two most recent runs of the requested sign.
   const extremes = [];
+  let referencePrice = null;
+  let referenceComplete = false;
   let inRun = false;
   for (let i = bars.length - 1; i >= 20; i--) {
-    if (lrcSide(lrcAngle(bars.slice(i - 20, i + 1))) !== side) {
+    const runSide = lrcSide(lrcAngle(bars.slice(i - 20, i + 1)));
+    if (runSide !== side) {
       if (inRun && extremes.length === 2) break;
       inRun = false;
+      // Only the opposite run between the two lows (or highs) is relevant.
+      if (runSide === "neutral" && referencePrice !== null) referenceComplete = true;
+      if (extremes.length === 1 && !referenceComplete && runSide !== "neutral") {
+        if (side === "short") {
+          referencePrice = Math.max(referencePrice ?? -Infinity, bars[i].h);
+        } else {
+          referencePrice = Math.min(referencePrice ?? Infinity, bars[i].l);
+        }
+      }
       continue;
     }
     const price = side === "short" ? bars[i].l : bars[i].h;
@@ -373,9 +385,13 @@ function previousStructure(bars, side) {
     inRun = true;
   }
   const [latest, previous] = extremes;
-  if (previous === undefined) return null;
-  if (side === "short") return latest < previous ? "LL" : latest > previous ? "HL" : "EL";
-  return latest > previous ? "HH" : latest < previous ? "LH" : "EH";
+  let structure = null;
+  if (previous !== undefined) {
+    structure = side === "short"
+      ? (latest < previous ? "LL" : latest > previous ? "HL" : "EL")
+      : (latest > previous ? "HH" : latest < previous ? "LH" : "EH");
+  }
+  return { structure, referencePrice };
 }
 
 function evaluateLrcOpportunity(bars, timeframe, baselineSide) {
@@ -388,14 +404,21 @@ function evaluateLrcOpportunity(bars, timeframe, baselineSide) {
     && lrc21CurrentSide !== "neutral"
     && lrc21CurrentSide !== baselineSide;
   const anglePassed = Math.abs(lrc21Angle) > 20;
-  const structure = directionPassed && anglePassed ? previousStructure(bars, baselineSide) : null;
-  const passed = structure === (baselineSide === "short" ? "LL" : "HH");
+  const { structure, referencePrice } = directionPassed && anglePassed
+    ? previousStructure(bars, baselineSide)
+    : { structure: null, referencePrice: null };
+  const close = bars.at(-1).c;
+  const pricePassed = referencePrice !== null
+    && (baselineSide === "short" ? close < referencePrice : close > referencePrice);
+  const passed = pricePassed && structure === (baselineSide === "short" ? "LL" : "HH");
   return {
     timeframe,
     passed,
     directionPassed,
     anglePassed,
     structure,
+    referencePrice,
+    pricePassed,
     lrc21Side: lrc21CurrentSide,
     lrc21Angle,
     asOf: new Date(bars.at(-1).ts).toISOString().replace("T", " ").slice(0, 16) + " UTC",

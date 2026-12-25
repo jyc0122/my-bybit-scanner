@@ -205,6 +205,26 @@ test("rejects a missing previous low", () => {
   assert.equal(result.confirmationPassed, false);
 });
 
+test("LL and HH require the latest close strictly inside the preceding swing price", () => {
+  for (const side of ["short", "long"]) {
+    const hourly = structureOpportunityBars("1H", side);
+    const scan = () => analyzeSymbol(symbol, bars("1D", side), bars("15m", side),
+      hourly, bars("4H", side));
+    const initial = scan();
+    assert.equal(initial.selectedTimeframe, "1H");
+    const { referencePrice } = initial.confirmations[1];
+    assert.equal(referencePrice, side === "short" ? 1000.2 : 999.8);
+    for (const distance of [0, 1]) {
+      const c = referencePrice + (side === "short" ? distance : -distance);
+      Object.assign(hourly.at(-1), { c, h: c + 0.2, l: c - 0.2 });
+      const result = scan();
+      assert.equal(result.confirmations[1].structure, initial.selectedStructure);
+      assert.equal(result.confirmations[1].pricePassed, false);
+      assert.equal(result.selectedTimeframe, null);
+    }
+  }
+});
+
 test("rejects HL instead of LL", () => {
   const result = analyzeSymbol(symbol, bars("1D", "short"), bars("15m", "short"),
     structureOpportunityBars("1H", "short", false), bars("4H", "short"));
