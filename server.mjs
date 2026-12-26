@@ -428,6 +428,10 @@ function evaluateLrcOpportunity(bars, timeframe, baselineSide) {
     && lrc21CurrentSide !== "neutral"
     && lrc21CurrentSide !== baselineSide;
   const anglePassed = Math.abs(lrc21Angle) > 20;
+  const previousAngle = lrcAngle(bars.slice(0, -1));
+  const weakening = previousAngle !== null
+    && lrcSide(previousAngle) === lrc21CurrentSide
+    && Math.abs(lrc21Angle) < Math.abs(previousAngle);
   const { structure, referencePrice } = directionPassed && anglePassed
     ? previousStructure(bars, baselineSide)
     : { structure: null, referencePrice: null };
@@ -436,13 +440,15 @@ function evaluateLrcOpportunity(bars, timeframe, baselineSide) {
     && (baselineSide === "short" ? close < referencePrice : close > referencePrice);
   const setupPassed = pricePassed && structure === (baselineSide === "short" ? "LL" : "HH");
   const linePrice = setupPassed ? projectedLinePrice(bars, lrc21CurrentSide) : null;
-  const passed = linePrice !== null
+  const passed = weakening && linePrice !== null
     && (baselineSide === "short" ? close <= linePrice : close >= linePrice);
   return {
     timeframe,
     passed,
     directionPassed,
     anglePassed,
+    previousAngle,
+    weakening,
     structure,
     referencePrice,
     pricePassed,

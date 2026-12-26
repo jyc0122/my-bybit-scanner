@@ -42,7 +42,8 @@ function structureOpportunityBars(timeframe, baselineSide, isBreak = true) {
       ? (isBreak ? -2 : -0.5) * (i - 80)
       : (isBreak ? -80 : -20) + i - 120;
     const c = 1000 + direction * move;
-    return { ...bar, c, o: c, h: c + 0.2, l: c - 0.2 };
+    const wick = index === 199 ? 2 : 0.2;
+    return { ...bar, c, o: c, h: c + wick, l: c - wick };
   });
 }
 const symbol = { symbol: "TESTUSDT", name: "Test", category: "Tests", market: "linear" };
@@ -240,6 +241,23 @@ test("rejects broken projected support and resistance or missing line history", 
     assert.equal(result.pricePassed, true);
     assert.equal(result.passed, false);
     assert.ok(side === "long" ? result.linePrice > hourly.at(-1).c : result.linePrice < hourly.at(-1).c);
+  }
+});
+
+test("only the latest LRC21 must weaken, with the same sign as the previous bar", () => {
+  for (const side of ["long", "short"]) {
+    const hourly = structureOpportunityBars("1H", side);
+    const scan = () => analyzeSymbol(symbol, bars("1D", side), bars("15m", side),
+      hourly, bars("4H", side)).confirmations[1];
+    assert.equal(scan().passed, true);
+    for (const step of [1, 0]) {
+      const c = hourly.at(-2).c + (side === "short" ? 1 : -1) * step;
+      Object.assign(hourly.at(-1), { c, h: c + 0.2, l: c - 0.2 });
+      const result = scan();
+      assert.equal(result.pricePassed, true);
+      assert.equal(result.weakening, false);
+      assert.equal(result.passed, false);
+    }
   }
 });
 
