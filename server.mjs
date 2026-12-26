@@ -394,6 +394,30 @@ function previousStructure(bars, side) {
   return { structure, referencePrice };
 }
 
+function projectedLinePrice(bars, side) {
+  const points = [];
+  let extreme = null;
+  let activeSide = "neutral";
+  for (let i = 20; i < bars.length; i++) {
+    const currentSide = lrcSide(lrcAngle(bars.slice(i - 20, i + 1)));
+    if (currentSide !== activeSide) {
+      if (extreme) points.push(extreme);
+      extreme = null;
+      activeSide = currentSide;
+    }
+    if (currentSide !== side) continue;
+    const price = side === "short" ? bars[i].l : bars[i].h;
+    if (!extreme || (side === "short" ? price < extreme.price : price > extreme.price)) {
+      extreme = { price, ts: bars[i].ts };
+    }
+  }
+  // Only completed runs contribute. Pine uses bar timestamps, including gaps.
+  const [first, second] = points.slice(-2);
+  if (!second || second.ts <= first.ts) return null;
+  const slope = (second.price - first.price) / (second.ts - first.ts);
+  return second.price + slope * (bars.at(-1).ts - second.ts);
+}
+
 function evaluateLrcOpportunity(bars, timeframe, baselineSide) {
   if (bars.length < 21) {
     throw new Error(`Only ${bars.length} closed ${timeframe} bars returned; 21 are required`);
@@ -410,7 +434,10 @@ function evaluateLrcOpportunity(bars, timeframe, baselineSide) {
   const close = bars.at(-1).c;
   const pricePassed = referencePrice !== null
     && (baselineSide === "short" ? close < referencePrice : close > referencePrice);
-  const passed = pricePassed && structure === (baselineSide === "short" ? "LL" : "HH");
+  const setupPassed = pricePassed && structure === (baselineSide === "short" ? "LL" : "HH");
+  const linePrice = setupPassed ? projectedLinePrice(bars, lrc21CurrentSide) : null;
+  const passed = linePrice !== null
+    && (baselineSide === "short" ? close <= linePrice : close >= linePrice);
   return {
     timeframe,
     passed,
@@ -419,6 +446,7 @@ function evaluateLrcOpportunity(bars, timeframe, baselineSide) {
     structure,
     referencePrice,
     pricePassed,
+    linePrice,
     lrc21Side: lrc21CurrentSide,
     lrc21Angle,
     asOf: new Date(bars.at(-1).ts).toISOString().replace("T", " ").slice(0, 16) + " UTC",

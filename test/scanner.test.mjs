@@ -36,8 +36,9 @@ const bars = (timeframe, side, count = 300) => trendBars(count, side === "long" 
 
 function structureOpportunityBars(timeframe, baselineSide, isBreak = true) {
   const direction = baselineSide === "short" ? 1 : -1;
-  return bars(timeframe, "long", 160).map((bar, i) => {
-    const move = i < 40 ? -i : i < 80 ? i - 80 : i < 120
+  return bars(timeframe, "long", 200).map((bar, index) => {
+    const i = index - 40;
+    const move = i < 0 ? -40 + i : i < 40 ? -i : i < 80 ? i - 80 : i < 120
       ? (isBreak ? -2 : -0.5) * (i - 80)
       : (isBreak ? -80 : -20) + i - 120;
     const c = 1000 + direction * move;
@@ -222,6 +223,23 @@ test("LL and HH require the latest close strictly inside the preceding swing pri
       assert.equal(result.confirmations[1].pricePassed, false);
       assert.equal(result.selectedTimeframe, null);
     }
+  }
+});
+
+test("rejects broken projected support and resistance or missing line history", () => {
+  for (const side of ["long", "short"]) {
+    const hourly = structureOpportunityBars("1H", side);
+    const scan = (data) => analyzeSymbol(symbol, bars("1D", side), bars("15m", side),
+      data, bars("4H", side)).confirmations[1];
+    assert.equal(scan(hourly.slice(40)).linePrice, null);
+    assert.equal(scan(hourly.slice(40)).passed, false);
+    const first = hourly[40];
+    if (side === "long") first.l = 900;
+    else first.h = 1100;
+    const result = scan(hourly);
+    assert.equal(result.pricePassed, true);
+    assert.equal(result.passed, false);
+    assert.ok(side === "long" ? result.linePrice > hourly.at(-1).c : result.linePrice < hourly.at(-1).c);
   }
 });
 
