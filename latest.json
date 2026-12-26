@@ -1,7 +1,7 @@
 {
   "date": "2026-12-26",
-  "time": "13:46:47",
-  "generatedAt": "2026-12-26T05:46:47.807Z",
+  "time": "13:58:55",
+  "generatedAt": "2026-12-26T05:58:55.747Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,18 +11,8 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 12,
+  "matches": 5,
   "opportunities": [
-    {
-      "symbol": "BTCUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": -21.54420842487802,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
     {
       "symbol": "TSMUSDT",
       "side": "long",
@@ -44,26 +34,6 @@
       ]
     },
     {
-      "symbol": "BATUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": -38.92281959625106,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "CRVUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": -30.749636030380238,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
       "symbol": "DELLUSDT",
       "side": "long",
       "selectedTimeframe": "15m",
@@ -78,46 +48,6 @@
       "side": "long",
       "selectedTimeframe": "15m",
       "selectedLrc21": -29.81484024159786,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "PUMPFUNUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": -38.631876127350864,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "TAOUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": -31.33435795812532,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "USELESSUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": -29.33613463292398,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "VIRTUALUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": -34.418414624672586,
       "structure": "HH",
       "matchedTimeframes": [
         "15m"
