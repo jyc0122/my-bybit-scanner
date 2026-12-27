@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
-  "time": "05:40:20",
-  "generatedAt": "2026-12-26T21:40:20.207Z",
+  "time": "09:17:33",
+  "generatedAt": "2026-12-27T01:17:33.403Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,74 +11,24 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 7,
+  "matches": 2,
   "opportunities": [
-    {
-      "symbol": "BATUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": -29.075104376201896,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "CFXUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": -26.439243010985926,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "LITUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": -20.0134392346665,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "METAUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": -34.74187639071335,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "SANDUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": -26.266638357083174,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
     {
       "symbol": "USELESSUSDT",
       "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc21": -37.66322619045392,
+      "selectedLrc21": -33.354040242614694,
       "structure": "HH",
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "EWYUSDT",
-      "side": "short",
+      "symbol": "BZUSDT",
+      "side": "long",
       "selectedTimeframe": "15m",
-      "selectedLrc21": 20.962679836563133,
-      "structure": "LL",
+      "selectedLrc21": -21.44773632710544,
+      "structure": "HH",
       "matchedTimeframes": [
         "15m"
       ]
