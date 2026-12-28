@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
-  "time": "08:48:14",
-  "generatedAt": "2026-12-28T00:48:14.445Z",
+  "time": "15:53:25",
+  "generatedAt": "2026-12-28T07:53:25.195Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,66 +11,16 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 6,
+  "matches": 1,
   "opportunities": [
     {
-      "symbol": "ZHONGJIUSDT",
-      "side": "short",
+      "symbol": "UNIUSDT",
+      "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc21": 27.672814486250616,
-      "structure": "LL",
+      "selectedLrc21": -30.846397647038984,
+      "structure": "HH",
       "matchedTimeframes": [
         "1H"
-      ]
-    },
-    {
-      "symbol": "BMNRUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": -41.73959127797157,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "CRCLUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": -37.584570943308705,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "ETHUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": -39.45454756268554,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "HOODUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": -37.631469357432564,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "HYPEUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": -35.21813902299215,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "15m"
       ]
     }
   ],
