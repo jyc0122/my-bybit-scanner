@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
-  "time": "15:53:25",
-  "generatedAt": "2026-12-28T07:53:25.195Z",
+  "time": "18:46:42",
+  "generatedAt": "2026-12-28T10:46:42.984Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,19 +11,8 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 1,
-  "opportunities": [
-    {
-      "symbol": "UNIUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": -30.846397647038984,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    }
-  ],
+  "matches": 0,
+  "opportunities": [],
   "errors": [],
-  "notify": true
+  "notify": false
 }
