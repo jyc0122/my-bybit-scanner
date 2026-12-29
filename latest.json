@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
-  "time": "02:48:07",
-  "generatedAt": "2026-12-28T18:48:07.610Z",
+  "time": "10:15:16",
+  "generatedAt": "2026-12-29T02:15:16.139Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,34 +11,14 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 3,
+  "matches": 1,
   "opportunities": [
     {
-      "symbol": "PUMPFUNUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": -30.44939938184764,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "TRUTHUSDT",
+      "symbol": "ZHONGJIUSDT",
       "side": "short",
       "selectedTimeframe": "1H",
-      "selectedLrc21": 24.39859387853182,
+      "selectedLrc21": 32.19494450830187,
       "structure": "LL",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "UNIUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": -28.665928323612807,
-      "structure": "HH",
       "matchedTimeframes": [
         "1H"
       ]
