@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
-  "time": "15:44:51",
-  "generatedAt": "2026-12-30T07:44:51.532Z",
+  "time": "23:54:40",
+  "generatedAt": "2026-12-30T15:54:40.618Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,56 +11,16 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 5,
+  "matches": 1,
   "opportunities": [
     {
-      "symbol": "BEUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": -26.199321086342447,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "CRWVUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": -24.403785661781527,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "UNIUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": -25.662059160390655,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "VVVUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": -34.07758756072589,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "DRAMUSDT",
+      "symbol": "COINUSDT",
       "side": "short",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": 29.727348929217385,
+      "selectedTimeframe": "1H",
+      "selectedLrc21": 23.11081619000415,
       "structure": "LL",
       "matchedTimeframes": [
-        "15m"
+        "1H"
       ]
     }
   ],
