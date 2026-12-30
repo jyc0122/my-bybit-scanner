@@ -1,7 +1,7 @@
 {
   "date": "2026-12-30",
-  "time": "08:17:16",
-  "generatedAt": "2026-12-30T00:17:16.661Z",
+  "time": "15:44:51",
+  "generatedAt": "2026-12-30T07:44:51.532Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,63 +11,53 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 6,
+  "matches": 5,
   "opportunities": [
     {
-      "symbol": "INTCUSDT",
+      "symbol": "BEUSDT",
       "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc21": -36.211435649162034,
+      "selectedLrc21": -26.199321086342447,
       "structure": "HH",
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "INTWUSDT",
+      "symbol": "CRWVUSDT",
       "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc21": -37.32862638954312,
+      "selectedLrc21": -24.403785661781527,
       "structure": "HH",
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "PUMPFUNUSDT",
+      "symbol": "UNIUSDT",
       "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc21": -26.521447091498313,
+      "selectedLrc21": -25.662059160390655,
       "structure": "HH",
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "COINUSDT",
-      "side": "short",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": 21.30318333621145,
-      "structure": "LL",
+      "symbol": "VVVUSDT",
+      "side": "long",
+      "selectedTimeframe": "1H",
+      "selectedLrc21": -34.07758756072589,
+      "structure": "HH",
       "matchedTimeframes": [
-        "15m"
+        "1H"
       ]
     },
     {
-      "symbol": "WUSDT",
+      "symbol": "DRAMUSDT",
       "side": "short",
       "selectedTimeframe": "15m",
-      "selectedLrc21": 34.45529069376878,
-      "structure": "LL",
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "XPLUSDT",
-      "side": "short",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": 30.529062438016716,
+      "selectedLrc21": 29.727348929217385,
       "structure": "LL",
       "matchedTimeframes": [
         "15m"
