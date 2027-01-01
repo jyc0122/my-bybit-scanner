@@ -1,7 +1,7 @@
 {
   "date": "2027-01-02",
-  "time": "00:34:13",
-  "generatedAt": "2027-01-01T16:34:13.658Z",
+  "time": "06:37:27",
+  "generatedAt": "2027-01-01T22:37:27.738Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,34 +11,14 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 8,
+  "matches": 5,
   "opportunities": [
     {
-      "symbol": "AXTIUSDT",
-      "side": "short",
+      "symbol": "MAGICUSDT",
+      "side": "long",
       "selectedTimeframe": "1H",
-      "selectedLrc21": 21.286405113659093,
-      "structure": "LL",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "DRAMUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": 33.37821962116681,
-      "structure": "LL",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "HBARUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": 27.66682475321122,
-      "structure": "LL",
+      "selectedLrc21": -34.22602063507459,
+      "structure": "HH",
       "matchedTimeframes": [
         "1H"
       ]
@@ -47,47 +27,37 @@
       "symbol": "PONSUSDT",
       "side": "short",
       "selectedTimeframe": "1H",
-      "selectedLrc21": 29.35073288597712,
+      "selectedLrc21": 30.173730750845777,
       "structure": "LL",
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "SNXXUSDT",
+      "symbol": "SHIB1000USDT",
       "side": "short",
       "selectedTimeframe": "1H",
-      "selectedLrc21": 26.533006561004736,
+      "selectedLrc21": 21.958687054600308,
       "structure": "LL",
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "ZHONGJIUSDT",
+      "symbol": "XLMUSDT",
       "side": "short",
       "selectedTimeframe": "1H",
-      "selectedLrc21": 27.80897092052198,
+      "selectedLrc21": 24.824217338634373,
       "structure": "LL",
       "matchedTimeframes": [
         "1H"
       ]
     },
     {
-      "symbol": "ENAUSDT",
+      "symbol": "ADAUSDT",
       "side": "long",
       "selectedTimeframe": "15m",
-      "selectedLrc21": -27.873785794630997,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "15m"
-      ]
-    },
-    {
-      "symbol": "STRKUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": -23.037714557839628,
+      "selectedLrc21": -37.962995531971,
       "structure": "HH",
       "matchedTimeframes": [
         "15m"
