@@ -1,7 +1,7 @@
 {
   "date": "2027-01-02",
-  "time": "06:37:27",
-  "generatedAt": "2027-01-01T22:37:27.738Z",
+  "time": "11:13:09",
+  "generatedAt": "2027-01-02T03:13:09.088Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,59 +11,8 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 5,
-  "opportunities": [
-    {
-      "symbol": "MAGICUSDT",
-      "side": "long",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": -34.22602063507459,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "PONSUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": 30.173730750845777,
-      "structure": "LL",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "SHIB1000USDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": 21.958687054600308,
-      "structure": "LL",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "XLMUSDT",
-      "side": "short",
-      "selectedTimeframe": "1H",
-      "selectedLrc21": 24.824217338634373,
-      "structure": "LL",
-      "matchedTimeframes": [
-        "1H"
-      ]
-    },
-    {
-      "symbol": "ADAUSDT",
-      "side": "long",
-      "selectedTimeframe": "15m",
-      "selectedLrc21": -37.962995531971,
-      "structure": "HH",
-      "matchedTimeframes": [
-        "15m"
-      ]
-    }
-  ],
+  "matches": 0,
+  "opportunities": [],
   "errors": [],
-  "notify": true
+  "notify": false
 }
