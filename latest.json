@@ -1,7 +1,7 @@
 {
   "date": "2027-01-02",
-  "time": "17:28:51",
-  "generatedAt": "2027-01-02T09:28:51.331Z",
+  "time": "19:13:20",
+  "generatedAt": "2027-01-02T11:13:20.221Z",
   "mode": "full",
   "status": "complete",
   "configured": 147,
@@ -11,8 +11,19 @@
   "scanned": 134,
   "failed": 0,
   "skippedUnavailable": 13,
-  "matches": 0,
-  "opportunities": [],
+  "matches": 1,
+  "opportunities": [
+    {
+      "symbol": "TSLAUSDT",
+      "side": "long",
+      "selectedTimeframe": "1H",
+      "selectedLrc21": -48.39000526021946,
+      "structure": "HH",
+      "matchedTimeframes": [
+        "1H"
+      ]
+    }
+  ],
   "errors": [],
-  "notify": false
+  "notify": true
 }
